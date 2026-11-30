@@ -1,6 +1,6 @@
-"""Launch the Traffic Conductor network UI."""
+"""Launch the Traffic Conductor terminal control menu."""
 
-from ui.app import run
+from ui.terminal_ui import run
 
 
 if __name__ == "__main__":

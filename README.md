@@ -29,16 +29,16 @@ python run_road.py B
 python run_road.py C
 ```
 
-Start the UI in another terminal:
+Start the terminal control menu in another terminal (Coordinator and roads must
+already be running):
 
 ```powershell
 python main.py
 ```
 
-The current UI is still a visual demonstration; its Play/Pause controls animate
-local demo data rather than controlling the live Coordinator. The Coordinator
-network API can be exercised independently while the UI integration is being
-worked on.
+The terminal UI talks to the live Coordinator over TCP. You can check simulation
+status, advance/play/pause ticks, change tick speed, retry a failed tick, inspect
+roads, set accidents, and find a best route using the project routing code.
 
 ## Run the automated tests
 
