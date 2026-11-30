@@ -24,10 +24,12 @@ You can also start the processes in separate terminals:
 
 ```powershell
 python -m coordinator.coordinator
-python run_road.py A
-python run_road.py B
-python run_road.py C
+python run_road.py R01
+python run_road.py R02
+python run_road.py R03
 ```
+Repeat for each configured road node, each in its own terminal. 
+
 
 Start the terminal control menu in another terminal (Coordinator and roads must
 already be running):
@@ -61,7 +63,7 @@ Every request is a JSON object with a `type` field. Examples:
 - `{"type":"RETRY_TICK"}` — retry/reconcile an incomplete tick without incrementing the global tick.
 - `{"type":"PLAY"}` and `{"type":"PAUSE"}` — start or stop automatic ticking.
 - `{"type":"SET_TICK_SPEED","interval":1.0}` — set the delay between automatic ticks (0.1–10 seconds).
-- `{"type":"SET_ACCIDENT","road_id":"A","active":true}` — update a road's accident state.
+- `{"type":"SET_ACCIDENT","road_id":"R01","active":true}` — update a road's accident state.
 
 ## Tick recovery
 
@@ -72,9 +74,6 @@ Road Nodes report `current_tick`, `completed_tick`, and whether a tick is still
 running. That lets the Coordinator recognize a completed tick even when the
 `TICK_DONE` acknowledgement was lost. It will not start the next tick until all
 roads have completed the current one.
-
-The automatic route generator remains temporary. It is used to keep the current
-simulation usable until the User Node routing module is implemented.
 
 A Road Node execution error is reported rather than replayed automatically,
 because some vehicle transfers may already have happened before the error. A

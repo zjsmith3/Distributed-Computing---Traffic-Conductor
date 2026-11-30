@@ -80,6 +80,8 @@ def measure_tick_performance():
         print (f"Tick {expected_tick}: "
                f"{elapsed:.4f} seconds")
 
+        time.sleep(1)
+
     return tick_results
 
 def calculate_metrics(latencies, tick_times):
