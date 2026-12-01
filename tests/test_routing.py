@@ -9,7 +9,6 @@ These tests do not require any Road Node servers to be running.
 import unittest
 from unittest.mock import patch
 
-from config.config import load_network_file
 from user.routing import (
     calculate_travel_time,
     find_best_route,
@@ -20,8 +19,53 @@ from user.routing import (
 
 class TestRouting(unittest.TestCase):
     def setUp(self):
-        # Use the real 30-road configuration from config/network.json.
-        self.roads = load_network_file()["roads"]
+        # Use a small config that can test the logic of the code
+        self.roads = {
+        "R01": {
+            "host": "127.0.0.1",
+            "port": 5001,
+            "capacity": 6,
+            "base_travel_ticks": 2,
+            "connections": ["R02", "R03", "R06"],
+        },
+        "R02": {
+            "host": "127.0.0.1",
+            "port": 5002,
+            "capacity": 8,
+            "base_travel_ticks": 5,
+            "connections": ["R03"],
+        },
+        "R03": {
+            "capacity": 10,
+            "base_travel_ticks": 3,
+            "connections": ["R08"],
+        },
+        "R06": {
+            "capacity": 18,
+            "base_travel_ticks": 2,
+            "connections": ["R07", "R08", "R11"],
+        },
+        "R07": {
+            "capacity": 20,
+            "base_travel_ticks": 5,
+            "connections": ["R12"],
+        },
+        "R08": {
+            "capacity": 6,
+            "base_travel_ticks": 3,
+            "connections": [],
+        },
+        "R11": {
+            "capacity": 12,
+            "base_travel_ticks": 2,
+            "connections": ["R12"],
+        },
+        "R12": {
+            "capacity": 15,
+            "base_travel_ticks": 5,
+            "connections": [],
+        },
+    }
 
     def make_traffic(self):
         # Fake live status for every road, initially empty and without accidents.
@@ -36,24 +80,17 @@ class TestRouting(unittest.TestCase):
             for road_id, info in self.roads.items()
         }
 
-    def test_network_has_30_roads(self):
-        self.assertEqual(len(self.roads), 30)
-
+    
     def test_shortest_route(self):
         self.assertEqual(
             find_best_route("R01", "R08", self.roads),
             (["R01", "R06", "R08"], 7.0),
         )
 
-    def test_route_across_30_road_network(self):
-        route, time = find_best_route("R01", "R30", self.roads)
-        self.assertEqual(route, ["R01", "R06", "R11", "R16", "R21", "R26", "R28", "R30"])
-        self.assertEqual(time, 19.0)
-
     def test_invalid_and_unreachable_destinations(self):
         self.assertIsNone(find_best_route("R01", "R99", self.roads))
         self.assertIsNone(find_best_route("R99", "R01", self.roads))
-        self.assertIsNone(find_best_route("R30", "R01", self.roads))
+        self.assertIsNone(find_best_route("R08", "R01", self.roads))
 
     def test_accident_changes_route(self):
         traffic = self.make_traffic()

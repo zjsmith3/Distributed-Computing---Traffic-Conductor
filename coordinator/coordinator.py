@@ -45,7 +45,7 @@ class Coordinator:
         self.reserved_vehicle_ids = set()
         self.total_vehicles_spawned = 0
         self.next_vehicle_number = 1
-        self.target_vehicle_count = 10
+        self.target_vehicle_count = 50
 
         self.condition = threading.Condition()
         self.tick_execution_lock = threading.Lock()
